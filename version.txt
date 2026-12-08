@@ -1,2 +1,2 @@
-2.7.1
+2.7.2
 https://github.com/MartyCSGO/LOGZ_ADMIN
