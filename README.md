@@ -1,223 +1,53 @@
-# LOGZ_Admin
+# LOGZ Admin
 
-Private binary administration plugin for **Counter-Strike 2** powered by **CounterStrikeSharp**.
+**LOGZ Romania · CS2 Season 2027**
 
-LOGZ_Admin is built for communities that want a cleaner, more organized, and more flexible admin system with custom ranks, formatted chat, permission handling, moderation tools, and MySQL-backed ban support.
+[Community](https://www.logz.ro) | [Releases](https://github.com/MartyCSGO/LOGZ_ADMIN/releases)
 
----
+**Season 2027 build target:** `2.7.2` (release candidate; matching release asset must be published separately).
 
-## ✨ Features
+**Profile:** Common / Competitive / Zombie
 
-- Admin group system
-- Custom prefixes and rank formatting
-- Colored admin chat display
-- Permission-based access
-- Admin priority support
-- MySQL ban integration
-- JSON-based configuration
-- Online version check
-- Lightweight and practical for live servers
+## Features
 
----
+- Custom admin groups, permissions, priorities and chat formatting.
+- MySQL-backed bans, comms and reports.
+- Kick, ban, unban, gag, mute, silence, respawn, health, armor, team and map management.
+- Season 2027: Workshop map support via LOGZ_ZombieMapManager 1.1.1 in managed Zombie mode; standard map behavior preserved.
+- MySqlConnector 2.6.1 in the full release package.
 
-## 📦 Release Type
+## Commands
 
-This repository provides **binary releases only**.
+`!admins`, `!kick`, `!ban`, `!unban`, `!gag`, `!ungag`, `!mute`, `!unmute`, `!silence`, `!slay`, `!respawn`, `!hp`, `!armor`, `!rr`, `!spec`, `!setteam`, `!map`, `!report`, `css_logzadmin_whoami`, `css_logzadmin_reload`.
 
-- ✅ Compiled `.dll` release files
-- ✅ Ready to deploy on supported CS2 servers
-- ❌ Source code is **not included**
+Workshop example: `!map zm_dust_elegant_2` (requires the compatible Zombie MapManager and enabled Workshop map).
 
----
+Administrative commands require the appropriate permissions.
 
-## 🛠 Requirements
+## Requirements
 
-Before using LOGZ_Admin, make sure your server has:
+- Counter-Strike 2 dedicated server
+- Metamod:Source and compatible CounterStrikeSharp
+- .NET 10 runtime (Season 2027 test baseline: CounterStrikeSharp 1.0.381)
 
-- **Counter-Strike 2 Dedicated Server**
-- **Metamod:Source**
-- **CounterStrikeSharp**
-- Correct plugin and config folder structure
-- MySQL database access if you use the ban system
+MySQL access is required for persistent moderation. Preserve live database credentials, admin groups and permissions. [LOGZ_AdminMenu](https://github.com/MartyCSGO/LOGZ_AdminMenu) is optional.
 
----
+## Installation and updates
 
-## Required / Recommended Plugins
-For full functionality, we recommend installing the following plugin as well:
-- [LOGZ_AdminMenu](https://github.com/MartyCSGO/LOGZ_AdminMenu) | Recommended | Quick menu for commands in LOGZ_Admin |
+1. Download the matching full ZIP from Releases once available.
+2. Stop the server and back up the existing plugin and configuration.
+3. Extract the full archive at the server root or copy the plugin folder into `game/csgo/addons/counterstrikesharp/plugins/LOGZ_Admin/`.
+4. Keep the DLL, .deps.json, bundled dependency DLLs and any runtimes directory together. Do not replace the server's CounterStrikeSharp API or .NET runtime.
+5. Keep live JSON configuration and credentials. Start the server and check `css_plugins list` and logs.
 
-## 📥 Installation
+## Version checking
 
-1. Download the latest release ZIP
-2. Extract the archive
-3. Upload `LOGZ_Admin.dll` to your CounterStrikeSharp plugins directory
-4. Upload or edit the configuration files if needed
-5. Restart the server or reload the plugin
+The live `version.txt` is separate from the build target. Update it after the corresponding release asset is available. Its format is the released version on the first line and repository URL on the second.
 
----
+Raw URL: https://raw.githubusercontent.com/MartyCSGO/LOGZ_ADMIN/main/version.txt
 
-## ⚙️ Configuration
+## License
 
-LOGZ_Admin supports configuration for:
+LOGZ Romania Proprietary License. Binary distribution only; source is private. See LICENSE.md for applicable terms.
 
-- admin groups
-- admin accounts
-- permissions
-- rank formatting
-- MySQL connection
-- moderation-related options
-
-Make sure your database credentials and server settings are correctly configured before production use.
-
----
-
-## 💬 Commands
-
-Below are the main commands available in LOGZ_Admin.
-
-### Admin Info
-- `css_logzadmin_whoami`  
-  Shows your current admin group, permissions, and basic information.
-
-- `css_logzadmin_reload`  
-  Reloads plugin configuration files.
-
-- `css_logz_admins`
-- `css_admins`  
-  Shows online admins and their configured groups.
-
-### Moderation Commands
-- `css_logz_kick`
-- `css_kick`  
-  Kick a player from the server.
-
-- `css_logz_ban`
-- `css_ban`  
-  Ban a player from the server.
-
-- `css_logz_unban`
-- `css_unban`  
-  Remove an active ban by SteamID64.
-
-- `css_logz_slay`
-- `css_slay`  
-  Slay one or more players.
-
-- `css_logz_map`
-- `css_map`  
-  Change the current map.
-
-- `css_logz_respawn`
-- `css_respawn`  
-  Respawn one or more players.
-
-- `css_logz_hp`
-- `css_hp`  
-  Set HP for one or more players.
-
-- `css_logz_armor`
-- `css_armor`  
-  Set armor for one or more players.
-
-- `css_logz_rr`
-- `css_rr`  
-  Restart the round or match.
-
-- `css_logz_spec`
-- `css_spec`  
-  Move one or more players to spectator.
-
-- `css_logz_setteam`
-- `css_setteam`  
-  Move one or more players to T / CT / SPEC.
-
-### Notes
-- Some commands may require specific permissions or admin groups.
-- Command availability depends on your configuration.
-- Some aliases may behave the same and are included for flexibility.
-
----
-
-## 👥 Admin Groups
-
-The plugin supports configurable admin groups such as:
-
-- Founder
-- Owner
-- Co-Owner
-- Administrator
-- Moderator
-- Helper
-- VIP
-- Custom groups defined by your server
-
-Each group can have:
-- prefix
-- chat color
-- priority
-- permissions
-- formatting rules
-
----
-
-## 🎨 Chat and Rank Formatting
-
-LOGZ_Admin supports:
-- colored prefixes
-- custom rank tags
-- admin name formatting
-- chat identity styling
-- permission-based display logic
-
-This allows each server to create its own administration style and hierarchy.
-
----
-
-## 🗄 MySQL Integration
-
-The plugin supports MySQL for moderation-related systems such as bans.
-
-Examples of usage:
-- saving ban entries
-- loading moderation data
-- persistent punishment storage
-
-Make sure your MySQL credentials are valid before running the plugin on a live server.
-
----
-
-## 🔄 Version Check
-
-The plugin includes a version check system and can display messages such as:
-
-- `Plugin is up to date`
-- `Plugin is outdated`
-
-This helps keep your live server aligned with the latest release version.
-
----
-
-## 📌 Notes
-
-- This repository is intended for **release distribution**
-- Source code is private
-- New releases may include:
-  - compatibility fixes
-  - performance improvements
-  - new features
-  - game update support
-
-For best stability, always use the latest release.
-
----
-
-## 👤 Author
-
-**Marty**
-
----
-
-## 🔒 Repository Notice
-
-This repository contains **binary release files only**.  
-The **source code is private** and is not distributed here.
+**Author:** Marty / LOGZ Romania
